@@ -1,0 +1,11 @@
+/bin/
+/dist/
+/private/
+/release/
+*.xlsx
+*.supports.json
+*.team.json
+*.log
+*.exe
+*.dll
+*.zip

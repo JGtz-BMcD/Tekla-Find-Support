@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Tab Header="Supplemental Steel" IsCollapsed="false" IsUserDefined="true">
+  <SimpleButton X="0" Y="0" Width="4" Height="4"
+                Command="Macro.CatalogMacroModelingItem?SupplementalSteelFindSupport?GLOBAL"
+                Text="Find Support" Icon="resource:Brush.CommandGallery.ViewFullscreen"
+                ShowText="true" ShowIcon="true" Tooltip="Find and frame tagged support steel in this model" />
+  <SimpleButton X="4" Y="0" Width="4" Height="4" Command="Macro.CatalogMacroModelingItem?SupplementalSteelSectionHere?GLOBAL" Text="Section here" ShowText="true" ShowIcon="false" Tooltip="Pick a point on mechanical support geometry to section that location" />
+  <SimpleButton X="8" Y="0" Width="5" Height="2" Command="Macro.CatalogMacroModelingItem?SupplementalSteelLargerBox?GLOBAL" Text="Larger box" ShowText="true" ShowIcon="false" Tooltip="Increase clearance by 6 inches on every side" />
+  <SimpleButton X="8" Y="2" Width="5" Height="2" Command="Macro.CatalogMacroModelingItem?SupplementalSteelSmallerBox?GLOBAL" Text="Smaller box" ShowText="true" ShowIcon="false" Tooltip="Decrease clearance by 6 inches on every side" />
+  <SimpleButton X="13" Y="0" Width="4" Height="4" Command="Macro.CatalogMacroModelingItem?SupplementalSteelClearBox?GLOBAL" Text="Clear box" ShowText="true" ShowIcon="false" Tooltip="Remove the finder section box" />
+</Tab>
