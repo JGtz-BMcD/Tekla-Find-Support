@@ -31,6 +31,10 @@ For a team-specific installer, pass `-LocationIndex`, `-TeamSettings` and `-Inte
 
 ## Release history
 
+### 1.0.1
+
+Uses TLS 1.2 for the GitHub release check on .NET Framework hosts.
+
 ### 1.0.0
 
 First docked release for Tekla 2024, with native ribbon commands, version information, weekly release checks and a Windows installer.

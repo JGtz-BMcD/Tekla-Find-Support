@@ -1,7 +1,8 @@
 using System;
 using System.Diagnostics;
 using System.IO;
-using System.Net;
+using System.Net.Http;
+using System.Security.Authentication;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
@@ -22,13 +23,14 @@ namespace SupportDrawings {
    return !File.Exists(Stamp) || DateTime.UtcNow-File.GetLastWriteTimeUtc(Stamp)>=TimeSpan.FromDays(7);
   }
   internal static Version ReadLatest() {
-   var request=(HttpWebRequest)WebRequest.Create("https://api.github.com/repos/"+Repository+"/releases/latest");
-   request.UserAgent="Tekla-Find-Support/"+Installed.ToString(3);
-   request.Accept="application/vnd.github+json";
-   request.Timeout=10000;request.ReadWriteTimeout=10000;
-   using(var response=request.GetResponse())
-   using(var reader=new StreamReader(response.GetResponseStream())) {
-    var release=new JavaScriptSerializer().Deserialize<Release>(reader.ReadToEnd());
+   // Older .NET Framework hosts may default to TLS versions GitHub no longer accepts.
+   using(var handler=new HttpClientHandler {SslProtocols=SslProtocols.Tls12})
+   using(var client=new HttpClient(handler)) {
+    client.Timeout=TimeSpan.FromSeconds(10);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("Tekla-Find-Support/"+Installed.ToString(3));
+    client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+    string json=client.GetStringAsync("https://api.github.com/repos/"+Repository+"/releases/latest").GetAwaiter().GetResult();
+    var release=new JavaScriptSerializer().Deserialize<Release>(json);
     Version version;
     if(release==null || !Version.TryParse((release.tag_name??"").TrimStart('v'),out version) || version.Build<0)
      throw new InvalidDataException("The latest release has an unrecognized version.");
