@@ -42,11 +42,15 @@ internal sealed class WorkbookReader : Form
     private WorkbookReader(Uri uri,string path,bool interactive)
     {
         manual=interactive; link=uri; output=path;
-        Text="Pipe Support Steel — SharePoint"; Size=new Size(900,710); StartPosition=FormStartPosition.CenterScreen;
+        Text="Find Support — SharePoint";
+        var work=Screen.FromPoint(Cursor.Position).WorkingArea;
+        Size=new Size(Math.Min(960,work.Width),Math.Min(760,work.Height));
+        MinimumSize=new Size(Math.Min(480,Width),Math.Min(360,Height));
+        StartPosition=FormStartPosition.CenterScreen;
         // Start silently even for manual checks. Reveal the browser only when the
         // site presents an actual page that needs attention.
         Opacity=0; ShowInTaskbar=false;
-        var retry = new Button { Text="Retry download", Dock=DockStyle.Bottom, Height=32 };
+        var retry = new Button { Text="Retry download", Dock=DockStyle.Bottom, AutoSize=true, Padding=new Padding(6) };
         retry.Click+=delegate { if (!downloading && browser.CoreWebView2!=null) browser.CoreWebView2.Navigate(link.AbsoluteUri); };
         Controls.Add(browser); Controls.Add(address); Controls.Add(retry);
         timeout.Interval=manual?300000:80000;

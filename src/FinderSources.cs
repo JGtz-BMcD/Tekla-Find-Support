@@ -47,7 +47,10 @@ namespace SupportDrawings {
    var cached=Path.Combine(cacheDir,"engineering.json");
    if(File.Exists(cached)) {
     try {var saved=js.Deserialize<WorkbookSnapshot>(File.ReadAllText(cached));
-     if(saved!=null && saved.Tags!=null && !String.IsNullOrWhiteSpace(saved.Source)) Workbook=saved;
+     if(saved!=null && saved.Tags!=null && !String.IsNullOrWhiteSpace(saved.Source)) {
+      saved.Tags=new Dictionary<string,DesignState>(saved.Tags,StringComparer.OrdinalIgnoreCase);
+      Workbook=saved;
+     }
     } catch(ArgumentException) { }
    }
    Display.Configure(cacheDir,Team);

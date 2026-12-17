@@ -8,11 +8,16 @@ Close Tekla, run the Windows EXE from [GitHub Releases](https://github.com/JGtz-
 
 ## Find a support
 
-Choose **Modeled steel** to search parts tagged with the `BMCD_SUBSTRUCT_NAME` UDA. Enter a full tag or support number, select the match and press Enter. Use **Refresh** after modeling or retagging steel. A per-model cache speeds up reopening.
+Type a tag or number in **Support number or tag**. The default **All supports** list merges tags across all three sources. Press Enter on a unique match, or select a result and choose **Go to support**. All supports opens tagged Tekla steel first and falls back to the mechanical reference location.
 
-Choose **Data sources** to connect your engineering workbook and aligned mechanical support index. Use a local path or SharePoint link. The workbook supplies tag and status information. The schema 3 location index supplies mechanical positions and needs matching, distributed Tekla steel anchors to verify alignment. A matching mechanical support can be framed before that support's supplemental steel is modeled. **Go from Excel cell** reads the selected tag in desktop Excel.
+| Filter | Use it for |
+| --- | --- |
+| Steel in Tekla | Backcheck modeled supplemental steel and optionally select its welds. Refresh after modeling or retagging parts. |
+| Mechanical locations | Jump to the pipe support in the reference model, including before supplemental steel exists. |
+| Workbook tags | Review engineering scope and status. Open the mechanical location when available, or fall back to tagged Tekla steel. A workbook-only tag stays searchable until it has a model location. |
+Choose **Data sources** to connect your engineering workbook and aligned mechanical support index. Use a local path or SharePoint link. The workbook supplies tag and status information. The schema 3 location index supplies mechanical positions and needs matching, distributed Tekla steel anchors to verify alignment. A matching mechanical support can be framed before that support's supplemental steel is modeled. **Go from Excel cell** reads the selected tag in desktop Excel and looks for its mechanical location first.
 
-Right-click a support in the list to section it, or choose **Section here** and pick the reference geometry in Tekla. Use **Larger box**, **Smaller box** and **Clear box** from the ribbon or pane. **View settings** controls section clearance and nearby labels. The initial nearby-label limit is 50.
+Select a result and click **Section here** in the pane or ribbon to frame and section it immediately. With no result selected, the command prompts for a point on the reference geometry. **Pick in model** starts a fresh point pick at any time. The result list also has a **Section this support** context action. Use **Larger box**, **Smaller box** and **Clear box** from the ribbon or pane. **View settings** controls section clearance and nearby labels. The initial nearby-label limit is 50.
 
 **About** shows the installed version and latest check. While the finder is in use, it queries the repository's latest stable release on first use and every seven days after a successful check. An available update appears on the About button. Choose **Check now** to retry manually. An update requires running the new installer. Checking sends the application version to GitHub and does not send model identifiers, workbook links or support tags.
 
@@ -30,6 +35,10 @@ Build.ps1 accepts an alternate Tekla bin path. It uses local Tekla assemblies as
 For a team-specific installer, pass `-LocationIndex`, `-TeamSettings` and `-InternalName` to Build-Installer.ps1. The index's DefaultTeklaModel scopes the profile to its model. Distribute that installer internally. Publish only the plain versioned EXE. The public installer preserves an existing team profile during upgrades.
 
 ## Release history
+
+### 1.1.0
+
+Adds a native WPF search field, a combined support list with source filters, one-click sectioning and larger dialogs with visible action buttons.
 
 ### 1.0.1
 

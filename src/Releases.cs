@@ -78,7 +78,7 @@ namespace SupportDrawings {
    }
   }
   void ShowAbout() {
-   using(var dialog=Dialog("About Find Support",230)){
+   using(var dialog=Dialog("About Find Support",325)){
     var grid=Fields(dialog);
     Field(grid,"Installed version",new Label{Text=Releases.Installed.ToString(3)+" · Tekla Structures 2024",AutoSize=true});
     aboutStatus=new Label{Text=updateMessage,AutoSize=true,MaximumSize=new System.Drawing.Size(350,0)};
@@ -88,6 +88,7 @@ namespace SupportDrawings {
     var releases=new LinkLabel{Text="View releases and installers",AutoSize=true};Field(grid,"",releases);
     releases.LinkClicked+=(s,e)=>Run(()=>Process.Start(new ProcessStartInfo(Releases.Page){UseShellExecute=true}));
     Field(grid,"",new Label{Text="Checks weekly while Find Support is open.",AutoSize=true});
+    Footer(dialog,"Close",false);
     try {dialog.ShowDialog(this);}finally{aboutStatus=null;checkButton=null;}
    }
   }

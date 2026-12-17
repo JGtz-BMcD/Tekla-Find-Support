@@ -18,7 +18,7 @@ namespace SupportDrawings {
   Dictionary<string,List<int>> members = new Dictionary<string,List<int>>(StringComparer.OrdinalIgnoreCase);
   string modelPath,cacheDir,projectId;
   string selectedMechanical;
-  internal bool AutoSection;
+  internal bool HasSteel(string tag) {return members.ContainsKey(tag);}
   public string SteelStatus {get;private set;}
   public string MechanicalStatus {get;private set;}
   public MechanicalIndex Mechanical {get;private set;}
@@ -134,20 +134,17 @@ namespace SupportDrawings {
    if(Mechanical==null || (!Display.Settings.Nearby && selectedMechanical==null))return;
    CheckModel();Display.Draw(Mechanical,Team,Workbook,selectedMechanical);
   }
-  internal void SetSection(string tag,bool mechanical) {
-   CheckModel();var view=ViewHandler.GetActiveView();if(view==null)throw new InvalidOperationException("Activate a model view.");
-   AABB bounds;
-   if(mechanical) {
-    if(Mechanical==null || !Mechanical.Locations.ContainsKey(tag))throw new InvalidOperationException("No indexed mechanical location for "+tag);
-    bounds=MechanicalIndex.Bounds(Mechanical.Locations[tag]);
-   } else {
-    var target=ReadTarget(tag);var m=model.GetWorkPlaneHandler().GetCurrentTransformationPlane().TransformationMatrixToGlobal;
-    var lo=target.Raw.MinPoint;var hi=target.Raw.MaxPoint;
-    bounds=new AABB(from x in new[]{lo.X,hi.X} from y in new[]{lo.Y,hi.Y} from z in new[]{lo.Z,hi.Z} select m.Transform(new Point(x,y,z)));
-   }
+  internal void SectionSteel(Target target) {
+   CheckModel();
+   var view=ViewHandler.GetActiveView();
+   if(view==null)throw new InvalidOperationException("Activate a model view.");
+   var transform=model.GetWorkPlaneHandler().GetCurrentTransformationPlane().TransformationMatrixToGlobal;
+   var lo=target.Raw.MinPoint;var hi=target.Raw.MaxPoint;
+   var bounds=new AABB(from x in new[]{lo.X,hi.X} from y in new[]{lo.Y,hi.Y} from z in new[]{lo.Z,hi.Z}
+    select transform.Transform(new Point(x,y,z)));
    Display.Section(view,bounds);
   }
-  public void ShowMechanical(string tag) {
+  public void ShowMechanical(string tag,bool section) {
    CheckModel();
    if (Mechanical==null || !Mechanical.Locations.ContainsKey(tag)) throw new InvalidOperationException("No mechanical location for this tag.");
    var view=ViewHandler.GetActiveView();
@@ -161,7 +158,7 @@ namespace SupportDrawings {
    try {
     if (!ViewHandler.ZoomToBoundingBox(view,new AABB(new Point(min.X-pad,min.Y-pad,min.Z-pad),new Point(max.X+pad,max.Y+pad,max.Z+pad))))
      throw new InvalidOperationException("Tekla could not frame the mechanical location.");
-    if(AutoSection) Display.Section(view,bounds);else Display.ClearBox();
+    if(section) Display.Section(view,bounds);else Display.ClearBox();
     selectedMechanical=tag;Display.Draw(Mechanical,Team,Workbook,tag);
    } finally { if (!planes.SetCurrentTransformationPlane(previous)) throw new InvalidOperationException("Restore the previous Tekla work plane before continuing."); }
   }
